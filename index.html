@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebinuer Abulikemu — Product Designer</title>
+  <style>
+    /* ─── Reset & Custom Properties ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #FAFAF8;
+      --bg-alt:       #F3F4F1;
+      --text:         #1B1B18;
+      --text-muted:   #6B6B64;
+      --accent:       #2C4A7C;
+      --accent-light: #EEF1F8;
+      --accent-mid:   #5C7AAA;
+      --border:       #E2E3DF;
+      --white:        #FFFFFF;
+      --green:        #44C47A;
+      --radius:       12px;
+      --shadow:       0 2px 12px rgba(0,0,0,0.06);
+      --shadow-hover: 0 10px 36px rgba(44,74,124,0.13);
+      --ease:         all 0.24s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: var(--ease); }
+    a:hover { color: var(--accent-mid); }
+
+    h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
+
+    /* ─── Layout ──────────────────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    .section     { padding: 96px 0; }
+    .section-alt { background: var(--bg-alt); }
+
+    .section-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3.8vw, 40px);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 52px;
+      line-height: 1.7;
+    }
+
+    /* ─── Navigation ─────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      background: rgba(250,250,248,0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--white) !important;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: #243e6a !important; color: var(--white) !important; }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--ease);
+    }
+
+    /* ─── Hero ───────────────────────────────────────────────────────────── */
+    .hero {
+      padding: 156px 0 100px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+    .hero-name {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .hero-name .accent { color: var(--accent); }
+
+    .hero-headline {
+      font-size: clamp(15px, 2vw, 19px);
+      color: var(--text-muted);
+      font-style: italic;
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin-bottom: 30px;
+      line-height: 1.55;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .hero-meta-item svg { opacity: 0.55; flex-shrink: 0; }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--ease);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      border: 2px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background: #243e6a;
+      border-color: #243e6a;
+      color: var(--white);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(44,74,124,0.26);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero right-column cards */
+    .hero-visual { display: flex; flex-direction: column; gap: 14px; }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-langs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .lang-badge {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+    }
+    .lang-badge.native { background: var(--accent); color: var(--white); }
+
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--bg-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-cta-card {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .hero-cta-card .hero-card-label { color: rgba(255,255,255,0.55); }
+    .hero-cta-card .cta-role {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .hero-cta-card .cta-sub {
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    /* ─── About ──────────────────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 5fr 4fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+
+    .about-quote {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-top: 32px;
+    }
+    .about-quote p {
+      color: var(--accent);
+      font-size: 15px;
+      font-style: italic;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .about-aside { display: flex; flex-direction: column; gap: 18px; }
+
+    .aside-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .aside-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .edu-entry { display: flex; flex-direction: column; gap: 3px; }
+    .edu-degree { font-size: 14px; font-weight: 600; color: var(--text); }
+    .edu-school { font-size: 13px; color: var(--text-muted); }
+    .edu-year   { font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .edu-sep    { height: 1px; background: var(--border); margin: 14px 0; }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 2px 0;
+    }
+    .contact-row svg { opacity: 0.5; flex-shrink: 0; }
+    .contact-row a { color: var(--text-muted); }
+    .contact-row a:hover { color: var(--accent); }
+
+    /* ─── Skills ─────────────────────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+    }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .skill-icon {
+      width: 40px; height: 40px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .skill-card-name { font-size: 15px; font-weight: 700; }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skill-tag {
+      background: var(--bg-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+    .skill-tag.accent-tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: rgba(44,74,124,0.18);
+    }
+
+    /* ─── Projects ───────────────────────────────────────────────────────── */
+    .projects-list { display: flex; flex-direction: column; gap: 48px; }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: var(--ease);
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(44,74,124,0.22);
+    }
+
+    /* Placeholder hero images */
+    .project-hero {
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .project-hero-label {
+      text-align: center;
+      padding: 0 24px;
+    }
+    .project-hero-label small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 8px;
+    }
+    .project-hero-label strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.92);
+      letter-spacing: 0.03em;
+    }
+
+    .ph-ecolink  { background: linear-gradient(135deg, #1a3a58 0%, #2C4A7C 45%, #3a6650 75%, #2D5016 100%); }
+    .ph-scenti   { background: linear-gradient(135deg, #4a6a88 0%, #7aabcb 40%, #a8cac0 70%, #c0aad0 100%); }
+    .ph-charger  { background: linear-gradient(135deg, #1c3855 0%, #305a7a 40%, #5095b5 75%, #78bdd0 100%); }
+    .ph-train    { background: linear-gradient(135deg, #2a3a60 0%, #4a5e96 40%, #7a7060 75%, #b89855 100%); }
+
+    /* Project body */
+    .project-body { padding: 32px; }
+
+    /* Stats bar */
+    .project-stats {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--accent-light);
+      border-radius: 10px;
+      border: 1px solid rgba(44,74,124,0.12);
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 110px;
+      padding: 13px 14px;
+      text-align: center;
+      border-right: 1px solid rgba(44,74,124,0.1);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      margin-bottom: 3px;
+    }
+    .stat-value {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Project header */
+    .project-type {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .project-tagline {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    /* Two-col content */
+    .proj-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 26px;
+    }
+
+    .proj-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .proj-col p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .proj-col p:last-child { margin-bottom: 0; }
+
+    .feat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .feat-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .feat-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Materials table */
+    .mat-table-wrap { margin-bottom: 24px; }
+    .mat-table-wrap .proj-col-title { margin-bottom: 10px; }
+
+    .mat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .mat-table th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .mat-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .mat-table td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+    .mat-table tr:last-child td { border-bottom: none; }
+
+    /* Tags */
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 100px;
+      border: 1px solid rgba(44,74,124,0.15);
+    }
+
+    /* ─── Design Process ─────────────────────────────────────────────────── */
+    .process-wrap { position: relative; }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-line {
+      position: absolute;
+      top: 27px;
+      left: calc(12.5% + 16px);
+      right: calc(12.5% + 16px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-mid));
+      z-index: 0;
+    }
+
+    .process-step { text-align: center; position: relative; z-index: 1; }
+
+    .process-num {
+      width: 56px; height: 56px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 22px;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      border: 4px solid var(--bg-alt);
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-step-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .process-step-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── Footer / Contact ───────────────────────────────────────────────── */
+    .footer {
+      background: var(--text);
+      color: var(--white);
+      padding: 80px 0 0;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      padding-bottom: 64px;
+    }
+
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(68,196,122,0.14);
+      border: 1px solid rgba(68,196,122,0.3);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .open-pill::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    .footer-title {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .footer-desc {
+      font-size: 16px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .footer-btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.85);
+      border: 2px solid rgba(255,255,255,0.14);
+    }
+    .footer-btn-ghost:hover {
+      background: rgba(255,255,255,0.14);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 14px; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 10px;
+      color: rgba(255,255,255,0.82);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: var(--ease);
+    }
+    .contact-item:hover {
+      background: rgba(255,255,255,0.09);
+      color: var(--white);
+      transform: translateX(4px);
+    }
+
+    .contact-item-icon {
+      width: 36px; height: 36px;
+      background: rgba(44,74,124,0.55);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-lang-row { display: flex; gap: 0; }
+    .footer-lang {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      font-weight: 500;
+    }
+    .footer-lang + .footer-lang::before {
+      content: ' · ';
+      color: rgba(255,255,255,0.2);
+      margin: 0 6px;
+    }
+
+    /* ─── Reveal Animation ───────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Responsive ─────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner        { grid-template-columns: 1fr; }
+      .hero-visual       { display: none; }
+      .about-grid        { grid-template-columns: 1fr; }
+      .skills-grid       { grid-template-columns: 1fr; }
+      .process-grid      { grid-template-columns: repeat(2,1fr); }
+      .process-line      { display: none; }
+      .footer-top        { grid-template-columns: 1fr; gap: 40px; }
+      .proj-cols         { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 60px 0; }
+
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 24px;
+        gap: 16px;
+      }
+      .nav-toggle { display: flex; }
+
+      .hero { padding: 110px 0 60px; min-height: auto; }
+
+      .project-hero { height: 210px; }
+      .project-body { padding: 22px; }
+
+      .process-grid { grid-template-columns: 1fr; }
+
+      .stat-item { min-width: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ════════════════════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">Kebinuer<span>.</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════════════════ -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Left -->
+      <div class="hero-content">
+        <div class="hero-tag">Open to work · Liverpool, UK</div>
+        <h1 class="hero-name">
+          Kebinuer<br>
+          <span class="accent">Abulikemu</span>
+        </h1>
+        <p class="hero-headline">
+          "Product Designer · Finding the gap between what exists and what people actually need"
+        </p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <!-- location -->
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Liverpool, UK
+          </div>
+          <div class="hero-meta-item">
+            <!-- graduation cap -->
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            MSc Product Design &amp; Management · University of Liverpool
+          </div>
+          <div class="hero-meta-item">
+            <!-- globe -->
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            4 Languages · 2 Continents
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            View My Work
+          </a>
+          <a href="mailto:kebinuerabulikemu@gmail.com" class="btn btn-secondary">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Get in Touch
+          </a>
+        </div>
+      </div>
+
+      <!-- Right (desktop only) -->
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-label">Languages spoken</div>
+          <div class="hero-langs">
+            <span class="lang-badge native">Uyghur · Native</span>
+            <span class="lang-badge native">Chinese · Native</span>
+            <span class="lang-badge">Turkish · Proficient</span>
+            <span class="lang-badge">English · Professional</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-label">Design expertise</div>
+          <div class="chip-grid">
+            <span class="chip">User Research</span>
+            <span class="chip">CMF Strategy</span>
+            <span class="chip">Creo Parametric</span>
+            <span class="chip">Rhino</span>
+            <span class="chip">SolidWorks</span>
+            <span class="chip">3ds Max</span>
+            <span class="chip">KeyShot</span>
+            <span class="chip">Figma</span>
+            <span class="chip">DFMA</span>
+            <span class="chip">Granta EduPack</span>
+          </div>
+        </div>
+
+        <div class="hero-card hero-cta-card">
+          <div class="hero-card-label">Seeking</div>
+          <div class="cta-role">Junior Product Designer · Design Researcher · Graduate Scheme</div>
+          <div class="cta-sub">First UK industry role · Available now</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ════════════════════════════════════════════════════════════════ -->
+<section id="about" class="section section-alt">
+  <div class="container">
+    <span class="section-label">About</span>
+    <h2 class="section-title">Background &amp; Motivation</h2>
+    <div class="about-grid">
+
+      <div class="about-text">
+        <p>
+          I combine <strong>user research, CMF thinking, and engineering knowledge</strong> to bring products from insight to manufacturing-ready design. My strongest instinct is finding the gap: the distance between what exists on the market and what people actually need.
+        </p>
+        <p>
+          I grew up in Xinjiang, studied <strong>industrial design in China</strong>, then moved to Liverpool to complete my <strong>MSc in Product Design &amp; Management</strong> at the University of Liverpool. That trajectory — two educational systems, two design cultures — sharpened both my analytical rigour and my ability to navigate ambiguity.
+        </p>
+        <p>
+          Cross-cultural communication isn't something I learned — it's something I live. <strong>Four languages, two continents.</strong> I'm comfortable in rooms where not everyone speaks the same language, literally or figuratively.
+        </p>
+        <div class="about-quote">
+          <p>"Looking for my first UK industry role in junior product design, design research, or a graduate scheme — somewhere design is taken seriously."</p>
+        </div>
+      </div>
+
+      <div class="about-aside">
+        <div class="aside-card">
+          <div class="aside-card-title">Education</div>
+          <div class="edu-entry">
+            <span class="edu-degree">MSc Product Design &amp; Management</span>
+            <span class="edu-school">University of Liverpool</span>
+            <span class="edu-year">2023 – 2024</span>
+          </div>
+          <div class="edu-sep"></div>
+          <div class="edu-entry">
+            <span class="edu-degree">BEng Industrial Design</span>
+            <span class="edu-school">China (undergraduate studies)</span>
+            <span class="edu-year">2019 – 2023</span>
+          </div>
+        </div>
+
+        <div class="aside-card">
+          <div class="aside-card-title">Contact</div>
+          <div class="contact-row">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <a href="mailto:kebinuerabulikemu@gmail.com">kebinuerabulikemu@gmail.com</a>
+          </div>
+          <div class="contact-row" style="margin-top:8px;">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <a href="tel:+447726439344">+44 7726 439 344</a>
+          </div>
+          <div class="contact-row" style="margin-top:8px;">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <a href="https://linkedin.com/in/kebinuer" target="_blank" rel="noopener">linkedin.com/in/kebinuer</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ════════════════════════════════════════════════════════════════ -->
+<section id="skills" class="section">
+  <div class="container">
+    <span class="section-label">Capabilities</span>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <p class="section-subtitle">From concept sketching to manufacturing-ready CAD, materials science to user research.</p>
+
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <span class="skill-card-name">Design Tools</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Creo Parametric</span>
+          <span class="skill-tag">Rhino</span>
+          <span class="skill-tag">SolidWorks</span>
+          <span class="skill-tag">3ds Max</span>
+          <span class="skill-tag">KeyShot</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Photoshop</span>
+          <span class="skill-tag">Illustrator</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          </div>
+          <span class="skill-card-name">Design Methods</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">User Research</span>
+          <span class="skill-tag">Trend Forecasting</span>
+          <span class="skill-tag">CMF Strategy</span>
+          <span class="skill-tag">Weighted Decision Matrix</span>
+          <span class="skill-tag">PDS Specification</span>
+          <span class="skill-tag">DFMA</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          </div>
+          <span class="skill-card-name">Engineering</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Granta EduPack</span>
+          <span class="skill-tag">Materials Selection</span>
+          <span class="skill-tag">Injection Moulding</span>
+          <span class="skill-tag">Eco Audit</span>
+          <span class="skill-tag">FEA</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-header">
+          <div class="skill-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <span class="skill-card-name">Languages</span>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag accent-tag">Uyghur · Native</span>
+          <span class="skill-tag accent-tag">Chinese · Native</span>
+          <span class="skill-tag">Turkish · Proficient</span>
+          <span class="skill-tag">English · Professional</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ══════════════════════════════════════════════════════════════ -->
+<section id="projects" class="section section-alt">
+  <div class="container">
+    <span class="section-label">Selected Work</span>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-subtitle">Four projects across public IoT hardware, children's toys, industrial accessories, and engineering design — all following a rigorous research-led process.</p>
+
+    <div class="projects-list">
+
+      <!-- ── PROJECT 1: ECO-LINK ────────────────────────────────────────── -->
+      <div class="project-card reveal">
+        <div class="project-hero ph-ecolink">
+          <div class="project-hero-label">
+            <small>Image placeholder — swap in render</small>
+            <strong>ECO-LINK RENDER</strong>
+          </div>
+        </div>
+        <div class="project-body">
+
+          <div class="project-stats">
+            <div class="stat-item">
+              <span class="stat-label">Power</span>
+              <span class="stat-value">Solar Powered</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Capture</span>
+              <span class="stat-value">IoT Camera</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Share</span>
+              <span class="stat-value">QR — No App</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">CMF</span>
+              <span class="stat-value">4 Colour Options</span>
+            </div>
+          </div>
+
+          <div class="project-type">Graduation Project · MSc PDM</div>
+          <h3 class="project-title">Eco-Link Bird Feeder</h3>
+          <p class="project-tagline">Solar-autonomous public bird feeder with IoT interaction for parks and urban green spaces</p>
+
+          <div class="proj-cols">
+            <div class="proj-col">
+              <div class="proj-col-title">The Problem</div>
+              <p>Traditional park feeders lack digital engagement; smart consumer feeders lack public-space durability. There's a gap between what wildlife enthusiasts want and what public infrastructure can sustainably offer.</p>
+              <div class="proj-col-title" style="margin-top:20px;">The Solution</div>
+              <p>A solar-autonomous freestanding feeder with motion-activated HD camera and QR code sharing. Visitors scan to watch feeding clips instantly — no app, no login, no data plan required.</p>
+            </div>
+            <div class="proj-col">
+              <div class="proj-col-title">Key Features</div>
+              <ul class="feat-list">
+                <li>Motion-activated HD camera captures bird feeding clips automatically</li>
+                <li>QR code sharing — clips accessible with one phone scan, no app needed</li>
+                <li>Solar panel powers all electronics autonomously</li>
+                <li>Ground-staked for vandal resistance and long-term stability</li>
+                <li>Modular seed container unscrews by hand for easy refilling</li>
+                <li>Integrated drainage system for all-weather reliability</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mat-table-wrap">
+            <div class="proj-col-title">Materials &amp; Manufacturing</div>
+            <table class="mat-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Material</th>
+                  <th>Rationale</th>
+                  <th>Process</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Main Body (P01/P02)</td>
+                  <td>ASA Polymer</td>
+                  <td>Superior UV &amp; weather resistance</td>
+                  <td>Injection Moulding</td>
+                </tr>
+                <tr>
+                  <td>Seed Container (P04)</td>
+                  <td>ABS</td>
+                  <td>Impact resistance &amp; optical clarity</td>
+                  <td>Blow Moulding</td>
+                </tr>
+                <tr>
+                  <td>Feed Cylinder (P06)</td>
+                  <td>304 Stainless Steel</td>
+                  <td>Hygiene &amp; corrosion resistance</td>
+                  <td>Perforating &amp; Rolling</td>
+                </tr>
+                <tr>
+                  <td>Ground Stake (C03)</td>
+                  <td>Powder-coated Mild Steel</td>
+                  <td>Structural strength &amp; corrosion protection</td>
+                  <td>Welding &amp; Machining</td>
+                </tr>
+                <tr>
+                  <td>Hardware</td>
+                  <td>A2 (304) Stainless Steel</td>
+                  <td>Corrosion resistance for outdoor use</td>
+                  <td>Hex bolts &amp; nuts</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="proj-col-title">Design Decisions</div>
+          <ul class="feat-list" style="margin-bottom:24px;">
+            <li>Split-body construction (left/right shells) eliminates internal undercuts — cost-effective injection moulding (DFM)</li>
+            <li>Fully modular design enables easy field maintenance without tools (DFA)</li>
+            <li>Matte lightly textured surface finish resists scratches and graffiti</li>
+            <li>Available in Cerulean Blue, Ochre Yellow, Burgundy Red, Terracotta Orange — all on neutral white/grey base</li>
+            <li>10 hand-sketched concepts → Weighted Decision Matrix against PDS criteria → Freestanding Pole selected for superior stability, durability, and pest deterrence</li>
+            <li>Future: AI bird species recognition, bird bath module, enhanced pest deterrence, richer web UI</li>
+          </ul>
+
+          <div class="project-tags">
+            <span class="tag">Sustainability</span>
+            <span class="tag">IoT</span>
+            <span class="tag">CMF</span>
+            <span class="tag">DFM/DFA</span>
+            <span class="tag">Creo CAD</span>
+            <span class="tag">3ds Max Render</span>
+            <span class="tag">Solar Technology</span>
+            <span class="tag">Graduation Project</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROJECT 2: SCENTICOOK ─────────────────────────────────────── -->
+      <div class="project-card reveal">
+        <div class="project-hero ph-scenti">
+          <div class="project-hero-label">
+            <small>Image placeholder — swap in render</small>
+            <strong>SCENTICOOK RENDER</strong>
+          </div>
+        </div>
+        <div class="project-body">
+
+          <div class="project-stats">
+            <div class="stat-item">
+              <span class="stat-label">Age Range</span>
+              <span class="stat-value">6 – 12 Years</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Technology</span>
+              <span class="stat-value">RFID / NFC</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Prototype</span>
+              <span class="stat-value">Full-Scale Built</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Deliverable</span>
+              <span class="stat-value">3D + Animation</span>
+            </div>
+          </div>
+
+          <div class="project-type">MNFG608 · Product Modelling &amp; VR</div>
+          <h3 class="project-title">ScentiCook</h3>
+          <p class="project-tagline">Sensory interactive cooking toy — teaching cooking logic through multi-sensory play for children aged 6–12</p>
+
+          <div class="proj-cols">
+            <div class="proj-col">
+              <div class="proj-col-title">The Concept</div>
+              <p>RFID/NFC scent capsules release realistic food aromas during play, teaching cooking logic through multi-sensory interaction. When a child places a capsule, the toy recognises the ingredient and activates the corresponding scent: tomato &amp; egg, steak, steamed fish. Controlled scent intensity even simulates burnt versus properly cooked food.</p>
+              <div class="proj-col-title" style="margin-top:20px;">Design Language</div>
+              <p>Soft pastel palette — mint, peach, sky blue — conveys safety, warmth, and gender inclusivity. Matte-finish ABS main body, food-grade silicone handles. Rounded edges minimum 3mm, non-toxic materials throughout.</p>
+            </div>
+            <div class="proj-col">
+              <div class="proj-col-title">Key Features</div>
+              <ul class="feat-list">
+                <li>Plug-and-play scent capsules (safe, replaceable) with real food scents</li>
+                <li>Micro scent diffuser — quiet and efficient</li>
+                <li>Smart RFID/NFC recognition sensors</li>
+                <li>Pull-out tray interaction designed for small hands</li>
+                <li>Controlled scent intensity simulates burnt vs. properly cooked food</li>
+                <li>Handle diameter 2–3 cm, button force 2–3 N for child ergonomics</li>
+                <li>Compact eco-friendly corrugated cardboard packaging (30×30×25 cm)</li>
+                <li>Full-scale foam board prototype built and verified — correct size and curvature for child-sized hands</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="proj-col-title">Prototype &amp; Validation</div>
+          <ul class="feat-list" style="margin-bottom:24px;">
+            <li>Full-scale foam board prototype built to verify ergonomics — confirmed size and curvature appropriate for child-sized hands</li>
+            <li>3D model and full animation produced in 3ds Max demonstrating usability and sensory interaction</li>
+            <li>Future development: expansion scent sets for Asian/Western/dessert cuisines, companion app for recipe tracking, school educational partnerships</li>
+          </ul>
+
+          <div class="project-tags">
+            <span class="tag">Child Safety Design</span>
+            <span class="tag">RFID / NFC</span>
+            <span class="tag">Physical Prototype</span>
+            <span class="tag">3ds Max</span>
+            <span class="tag">VR</span>
+            <span class="tag">Ergonomics</span>
+            <span class="tag">Sensory Design</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROJECT 3: WIRELESS CHARGER+ ─────────────────────────────── -->
+      <div class="project-card reveal">
+        <div class="project-hero ph-charger">
+          <div class="project-hero-label">
+            <small>Image placeholder — swap in render</small>
+            <strong>WIRELESS CHARGER+ RENDER</strong>
+          </div>
+        </div>
+        <div class="project-body">
+
+          <div class="project-stats">
+            <div class="stat-item">
+              <span class="stat-label">Innovation 1</span>
+              <span class="stat-value">Passive Cooling</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Innovation 2</span>
+              <span class="stat-value">Sound Amplification</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Electronics Added</span>
+              <span class="stat-value">Zero</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Prototype</span>
+              <span class="stat-value">Built &amp; Tested</span>
+            </div>
+          </div>
+
+          <div class="project-type">Product Design Module</div>
+          <h3 class="project-title">Wireless Charger+</h3>
+          <p class="project-tagline">Passive cooling and sound amplification through structural geometry — no electronics added</p>
+
+          <div class="proj-cols">
+            <div class="proj-col">
+              <div class="proj-col-title">The Problem</div>
+              <p>Standard wireless chargers overheat and offer no additional value. Heat degrades battery health over time. The typical charger is a missed opportunity — a device that's in contact with your phone for hours every day, doing nothing except charging.</p>
+              <div class="proj-col-title" style="margin-top:20px;">The Solution</div>
+              <p>Passive cooling channel system (cavity airflow) and integrated sound resonance chamber — both achieved through structural geometry alone. No electronics added. No battery consumed. Purely mechanical innovation inspired by the Temple Block percussion instrument, whose hollow cavity structure directly informed the sound chamber design.</p>
+            </div>
+            <div class="proj-col">
+              <div class="proj-col-title">How It Works</div>
+              <ul class="feat-list">
+                <li>Cooling cavities allow smooth airflow beneath the device — thin material walls carry heat away, extending battery lifespan</li>
+                <li>Resonance chamber amplifies phone audio without any powered speaker — sound travels through the hollow geometry</li>
+                <li>Inspired by Temple Block percussion — hollow cavity structure translated directly into product form</li>
+                <li>Colour options: light blue, pink, black (all matte finish)</li>
+                <li>Target audience: home-based users who frequently charge wirelessly and enjoy music</li>
+                <li>Physical prototype built and tested — confirmed cooling and acoustic performance</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="project-tags">
+            <span class="tag">Competitive Analysis</span>
+            <span class="tag">Prototype Testing</span>
+            <span class="tag">CMF</span>
+            <span class="tag">KeyShot Render</span>
+            <span class="tag">Passive Engineering</span>
+            <span class="tag">Structural Design</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROJECT 4: TOY TRAIN ──────────────────────────────────────── -->
+      <div class="project-card reveal">
+        <div class="project-hero ph-train">
+          <div class="project-hero-label">
+            <small>Image placeholder — swap in render</small>
+            <strong>TOY TRAIN CAD RENDER</strong>
+          </div>
+        </div>
+        <div class="project-body">
+
+          <div class="project-stats">
+            <div class="stat-item">
+              <span class="stat-label">Material</span>
+              <span class="stat-value">Polypropylene</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Process</span>
+              <span class="stat-value">Injection Moulding</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">CO₂ vs ABS</span>
+              <span class="stat-value">−20%</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Batch Scale</span>
+              <span class="stat-value">1,000+ Parts</span>
+            </div>
+          </div>
+
+          <div class="project-type">MECH212 / 401 · Engineering Design</div>
+          <h3 class="project-title">Children's Toy Train</h3>
+          <p class="project-tagline">Systematic material selection and manufacturing justification using Granta EduPack</p>
+
+          <div class="proj-cols">
+            <div class="proj-col">
+              <div class="proj-col-title">The Focus</div>
+              <p>Engineering design module centred on the sub-frame component of a children's toy train. The challenge: apply rigorous, evidence-based material selection criteria and justify manufacturing decisions quantitatively — not intuitively.</p>
+              <div class="proj-col-title" style="margin-top:20px;">Material Selection Criteria (Granta EduPack Level 2)</div>
+              <ul class="feat-list">
+                <li>Density &lt; 1.2 g/cm³</li>
+                <li>Tensile Strength &gt; 20 MPa</li>
+                <li>Young's Modulus 0.5 – 2 GPa</li>
+                <li>Recyclability: Good / Excellent</li>
+                <li>Cost &lt; £2/kg, injection moulding compatible</li>
+              </ul>
+            </div>
+            <div class="proj-col">
+              <div class="proj-col-title">Selected: Polypropylene (PP)</div>
+              <ul class="feat-list">
+                <li>Density: 895 – 909 kg/m³ ✓</li>
+                <li>Tensile strength: 26 – 50 MPa ✓</li>
+                <li>Young's modulus: 0.82 – 1.02 GPa ✓</li>
+                <li>Max service temp: 83.9 °C ✓</li>
+                <li>Recyclability: Excellent ✓ · Cost: ~£1.5/kg ✓</li>
+                <li>PP vs. ABS vs. HDPE comparison fully documented</li>
+                <li>Used in LEGO bricks &amp; Fisher-Price toys — ASTM F963 compliant, non-toxic</li>
+                <li>20% lower carbon footprint vs. ABS (Eco Audit)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="proj-col-title">Manufacturing &amp; Assembly</div>
+          <ul class="feat-list" style="margin-bottom:24px;">
+            <li>Injection Moulding selected: supports complex 3D features, smooth child-safe surfaces, batch 1,000+, tolerance ±0.1 mm, cycle time 30–60 sec/part</li>
+            <li>5-step snap-fit + screw assembly: chassis base · 4 axles · 2 side panels (blue) · 2 end panels · 1 roof (white) · 2 doors · 6× M2 fasteners · 2 connectors · 2 double axle retainers</li>
+            <li>All PP parts: radii &gt; 1 mm for child safety; colour-coded parts for intuitive child assembly</li>
+          </ul>
+
+          <div class="project-tags">
+            <span class="tag">Granta EduPack</span>
+            <span class="tag">DFMA Analysis</span>
+            <span class="tag">Injection Moulding</span>
+            <span class="tag">Creo CAD</span>
+            <span class="tag">Sustainability Assessment</span>
+            <span class="tag">Materials Science</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /projects-list -->
+  </div>
+</section>
+
+<!-- ═══ DESIGN PROCESS ════════════════════════════════════════════════════════ -->
+<section id="process" class="section">
+  <div class="container">
+    <span class="section-label">Methodology</span>
+    <h2 class="section-title">How I Work</h2>
+    <p class="section-subtitle">A consistent four-step process applied across every project — from brief to manufacturing-ready output.</p>
+
+    <div class="process-wrap">
+      <div class="process-line"></div>
+      <div class="process-grid">
+
+        <div class="process-step reveal">
+          <div class="process-num">1</div>
+          <div class="process-step-title">Discover the Gap</div>
+          <p class="process-step-desc">Market mapping, user observation, finding the frustration between what exists and what people actually need. Research before sketching — always.</p>
+        </div>
+
+        <div class="process-step reveal">
+          <div class="process-num">2</div>
+          <div class="process-step-title">Define &amp; Sketch</div>
+          <p class="process-step-desc">8–10 hand concepts before any CAD opens. Weighted Decision Matrices against PDS criteria to select the strongest direction objectively, not intuitively.</p>
+        </div>
+
+        <div class="process-step reveal">
+          <div class="process-num">3</div>
+          <div class="process-step-title">Develop &amp; Validate</div>
+          <p class="process-step-desc">3D modelling, Granta material selection, DFM analysis, physical prototype testing. Ideas stress-tested against real manufacturing constraints.</p>
+        </div>
+
+        <div class="process-step reveal">
+          <div class="process-num">4</div>
+          <div class="process-step-title">Communicate Clearly</div>
+          <p class="process-step-desc">Renders, CMF documentation, exploded views, assembly manuals, presentation boards. Design is only done when it can be understood and built by someone else.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER / CONTACT ══════════════════════════════════════════════════════ -->
+<footer id="contact" class="footer">
+  <div class="container">
+    <div class="footer-top">
+
+      <div>
+        <div class="open-pill">Open to work · Available now</div>
+        <h2 class="footer-title">Let's build something worth making.</h2>
+        <p class="footer-desc">
+          I'm looking for my first UK industry role — junior product design, design research, or a graduate scheme. If you're working on physical products that matter, I'd like to talk.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:kebinuerabulikemu@gmail.com" class="btn btn-primary">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Email Me
+          </a>
+          <a href="https://linkedin.com/in/kebinuer" target="_blank" rel="noopener" class="btn footer-btn-ghost">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-items">
+        <a href="mailto:kebinuerabulikemu@gmail.com" class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          kebinuerabulikemu@gmail.com
+        </a>
+        <a href="tel:+447726439344" class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          +44 7726 439 344
+        </a>
+        <a href="https://linkedin.com/in/kebinuer" target="_blank" rel="noopener" class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          linkedin.com/in/kebinuer
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <div class="contact-item-icon">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          Liverpool, UK · Right to work in UK
+        </div>
+      </div>
+
+    </div><!-- /footer-top -->
+
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 Kebinuer Abulikemu · Product Designer · Liverpool, UK</span>
+      <div class="footer-lang-row">
+        <span class="footer-lang">Uyghur</span>
+        <span class="footer-lang">中文</span>
+        <span class="footer-lang">Türkçe</span>
+        <span class="footer-lang">English</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ═══ JAVASCRIPT ════════════════════════════════════════════════════════════ -->
+<script>
+  // Mobile nav toggle
+  const toggle   = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
+
+  // Scroll-reveal with staggered delay per section
+  const revealEls = document.querySelectorAll('.reveal');
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 90);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -36px 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Active nav link highlight on scroll
+  const sections = document.querySelectorAll('section[id], footer[id]');
+  const navAs    = document.querySelectorAll('.nav-links a[href^="#"]');
+
+  const activeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navAs.forEach(a => {
+          const isActive = a.getAttribute('href') === '#' + id;
+          if (!a.classList.contains('nav-cta')) {
+            a.style.color = isActive ? 'var(--text)' : '';
+            a.style.fontWeight = isActive ? '700' : '';
+          }
+        });
+      }
+    });
+  }, { threshold: 0.35 });
+
+  sections.forEach(s => activeObserver.observe(s));
+</script>
+
+</body>
+</html>
